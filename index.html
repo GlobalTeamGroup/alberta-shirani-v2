@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Точка сборки — Alberta Shirani</title>
+    <meta name="description" content="5-дневная аудио-программа от психолога Alberta Shirani. Убрать пробелы и вернуть опору. 490 ₽. Старт сразу после оплаты.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <canvas id="gl-canvas"></canvas>
+    <canvas id="particle-canvas"></canvas>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-wrap">
+            <a class="nav-logo" href="#" data-scroll="0">AS</a>
+            <div class="nav-links" id="nav-links">
+                <a href="#" class="nav-link" data-scroll="1">О чём это</a>
+                <a href="#" class="nav-link" data-scroll="2">Программа</a>
+                <a href="#" class="nav-link" data-scroll="3">Для кого</a>
+                <a href="#" class="nav-link" data-scroll="4">Отзывы</a>
+            </div>
+            <a href="#" class="nav-cta" data-scroll="5" id="nav-cta-btn">Войти — 490 ₽</a>
+            <button class="burger" id="burger" aria-label="Меню"><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <div class="nav-scrim" id="nav-scrim" hidden></div>
+    <div class="nav-drawer" id="nav-drawer" hidden>
+        <div class="drawer-top">
+            <span class="nav-logo-sm">AS</span>
+            <button class="drawer-close" id="drawer-close">✕</button>
+        </div>
+        <div id="drawer-links">
+            <a href="#" class="drawer-link" data-scroll="1">О чём это</a>
+            <a href="#" class="drawer-link" data-scroll="2">Программа</a>
+            <a href="#" class="drawer-link" data-scroll="3">Для кого</a>
+            <a href="#" class="drawer-link" data-scroll="4">Отзывы</a>
+            <a href="#" class="drawer-link" data-scroll="5">Войти — 490 ₽</a>
+        </div>
+    </div>
+
+    <div id="ui-layer">
+        <div class="stage">
+
+            <!-- PAGE 0: HERO -->
+            <section class="page is-active" data-index="0" id="page-hero">
+                <div class="page-inner">
+                <div class="hero-inner">
+                    <div class="hero-content">
+                        <div class="reveal-3d">
+                            <div class="badge">✦ Alberta Shirani · Психолог · Коуч</div>
+                        </div>
+                        <h1 class="hero-title reveal-3d">
+                            <em class="hero-title-script">Точка</em>
+                            <span class="hero-title-serif">сборки</span>
+                        </h1>
+                        <p class="hero-sub reveal-3d">
+                            5 дней, чтобы убрать пробелы<br>и вернуть опору
+                        </p>
+                        <div class="hero-pills reveal-3d">
+                            <span>🎧 5 аудио по 10–15 мин</span>
+                            <span>📋 Диагностика</span>
+                            <span>🔒 Закрытый канал</span>
+                        </div>
+                        <div class="hero-price-row reveal-3d">
+                            <span class="price-old">2 000 ₽</span>
+                            <span class="price-new">490 ₽</span>
+                        </div>
+                        <div class="hero-cta reveal-3d">
+                            <a href="#" class="btn-main" data-scroll="5" id="hero-cta-btn">Войти в программу →</a>
+                            <a href="#" class="btn-ghost" data-scroll="1" id="hero-learn-btn">Узнать подробнее</a>
+                        </div>
+                        <p class="hero-note reveal-3d">Старт — сразу после оплаты. Доступ — навсегда.</p>
+                    </div>
+                </div><!-- /hero-inner -->
+                </div><!-- /page-inner -->
+                <div class="scroll-hint"><div class="scroll-line"></div><span>прокрутите</span></div>
+            </section>
+
+            <!-- PAGE 1: КОНЦЕПЦИЯ -->
+            <section class="page" data-index="1" id="page-concept">
+                <div class="page-inner">
+                    <div class="reveal-3d"><div class="badge">✦ Что это такое</div></div>
+                    <h2 class="section-title reveal-3d">Два слова,<br><em>которые всё объясняют</em></h2>
+                    <div class="concept-grid">
+                        <div class="concept-card reveal-3d">
+                            <div class="concept-icon">🧭</div>
+                            <h3>Точка сборки</h3>
+                            <p>То место внутри, откуда ты принимаешь решения, чувствуешь себя в ресурсе, понимаешь — что правильно именно для тебя.</p>
+                            <div class="concept-sep"></div>
+                            <p class="concept-note">Когда на месте — даже хаос не выбивает из колеи.</p>
+                            <p class="concept-note dim">Когда смещена — устаёшь, зависишь от чужого мнения, выбираешь не тех.</p>
+                        </div>
+                        <div class="concept-card reveal-3d">
+                            <div class="concept-icon">🕳️</div>
+                            <h3>Пробелы</h3>
+                            <p>Дыры между сферами жизни, куда утекает твоя энергия, потому что целостности нет.</p>
+                            <div class="gaps-list">
+                                <div class="gap-item">Деньги есть — отношений нет</div>
+                                <div class="gap-item">Работа кипит — здоровье рушится</div>
+                                <div class="gap-item">Умная — а выбираешь не тех</div>
+                            </div>
+                        </div>
+                    </div>
+                    <blockquote class="author-quote reveal-3d">
+                        <span class="qmark">"</span>
+                        <p>Следующие 5 дней мы будем возвращать точку сборки туда, где ей положено быть.</p>
+                        <cite>— Alberta Shirani</cite>
+                    </blockquote>
+                </div>
+            </section>
+
+            <!-- PAGE 2: ПРОГРАММА -->
+            <section class="page" data-index="2" id="page-program">
+                <div class="page-inner">
+                    <div class="reveal-3d"><div class="badge">✦ Программа</div></div>
+                    <h2 class="section-title reveal-3d">5 дней.<br><em>5 аудио. Без воды.</em></h2>
+                    <p class="section-meta reveal-3d">Каждое утро — голосовое от Alberta. 10–15 минут. Слушаешь в своём темпе.</p>
+                    <div class="days-table">
+                        <div class="day-row reveal-3d"><div class="day-n">0</div><div class="day-info"><div class="day-tag">Диагностика</div><h4>Где сейчас твоя точка сборки</h4><p>Приветственное аудио + Google-форма из 5 вопросов. Твоя личная карта перед стартом.</p></div></div>
+                        <div class="day-row reveal-3d"><div class="day-n">1</div><div class="day-info"><div class="day-tag">Понимание</div><h4>Где сейчас твоя точка — а где ей положено быть</h4><p>Три признака смещения. Упражнение «Стоп-кадр»: три раза в день — 10 секунд честности.</p></div></div>
+                        <div class="day-row reveal-3d"><div class="day-n">2</div><div class="day-info"><div class="day-tag">Картография</div><h4>Пробелы: где разрывается твоя целостность</h4><p>Четыре сферы. Упражнение «Четыре круга» — видишь, где главная дыра.</p></div></div>
+                        <div class="day-row reveal-3d"><div class="day-n">3</div><div class="day-info"><div class="day-tag">Деньги</div><h4>Точка сборки и деньги</h4><p>Почему трудно зарабатывать и тратить. Пробел между «я могу» и «я разрешаю себе».</p></div></div>
+                        <div class="day-row reveal-3d"><div class="day-n">4</div><div class="day-info"><div class="day-tag">Очищение</div><h4>Сборка через отказ</h4><p>Что убрать, чтобы точка встала. Один отказ, который меняет всё.</p></div></div>
+                        <div class="day-row reveal-3d"><div class="day-n">5</div><div class="day-info"><div class="day-tag">Закрепление</div><h4>Новая точка сборки: как не съехать</h4><p>Техника «Якорь» и «Утренний вопрос». Как удерживать опору в обычной жизни.</p></div></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 3: ДЛЯ КОГО -->
+            <section class="page" data-index="3" id="page-forwhom">
+                <div class="page-inner">
+                    <div class="reveal-3d"><div class="badge">✦ Для кого</div></div>
+                    <h2 class="section-title reveal-3d">Это для тебя,<br><em>если узнаёшь себя</em></h2>
+                    <div class="symptoms-grid">
+                        <div class="symptom-card reveal-3d"><span class="sym-icon">😔</span><p>Делаешь, стараешься — а внутри ощущение, что идёшь чуть не туда</p></div>
+                        <div class="symptom-card reveal-3d"><span class="sym-icon">🔄</span><p>Говоришь «да», хотя хочешь сказать «нет» — и потом злишься на себя</p></div>
+                        <div class="symptom-card reveal-3d"><span class="sym-icon">⚡</span><p>Энергия уходит в какую-то сферу, а другие — на нуле</p></div>
+                        <div class="symptom-card reveal-3d"><span class="sym-icon">💸</span><p>С деньгами странно: то уходят в песок, то зарабатываешь — но не радует</p></div>
+                        <div class="symptom-card reveal-3d"><span class="sym-icon">👁️</span><p>Зависишь от чужого мнения — даже если снаружи сильная и независимая</p></div>
+                        <div class="symptom-card reveal-3d"><span class="sym-icon">🧩</span><p>Не можешь выбрать между двумя равными вариантами — и это изматывает</p></div>
+                    </div>
+                    <div class="not-for reveal-3d">
+                        <span class="not-for-label">Это НЕ для тебя, если ты ищешь:</span>
+                        <div class="not-for-items">
+                            <span>❌ 100 домашних заданий</span>
+                            <span>❌ Мотивационные речи</span>
+                            <span>❌ «Просто позитивное мышление»</span>
+                            <span>❌ Готовый алгоритм «как стать счастливой»</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 4: ОТЗЫВЫ + АВТОР -->
+            <section class="page" data-index="4" id="page-reviews">
+                <div class="page-inner">
+                    <div class="author-block reveal-3d">
+                        <div class="author-monogram">AS</div>
+                        <div class="author-text">
+                            <div class="badge">✦ Кто это</div>
+                            <h3 class="author-name">Alberta Shirani</h3>
+                            <p class="author-desc">Психолог, коуч, автор методики «Точка сборки».<br>Работает с женщинами, которые умеют многое —<br>но устали от ощущения, что живут не из себя.</p>
+                            <div class="author-stats">
+                                <div class="astat"><div class="astat-n">5+</div><div class="astat-l">лет практики</div></div>
+                                <div class="astat-sep"></div>
+                                <div class="astat"><div class="astat-n">300+</div><div class="astat-l">клиентов</div></div>
+                                <div class="astat-sep"></div>
+                                <div class="astat"><div class="astat-n">∞</div><div class="astat-l">честности</div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="reveal-3d"><div class="badge">✦ Отзывы</div></div>
+                    <h2 class="section-title reveal-3d">Что говорят<br><em>те, кто прошёл</em></h2>
+                    <div class="reviews-row">
+                        <div class="review-card reveal-3d">
+                            <div class="rev-stars">★★★★★</div>
+                            <p class="rev-text">«Я думала, это очередной марафон с задачками. Оказалось — разговор с собой. Уже на третьем аудио поняла, где именно я разорвана. Это дорогого стоит.»</p>
+                            <div class="rev-author"><div class="rev-ava">МК</div><div><strong>Мария К.</strong><span>Москва</span></div></div>
+                        </div>
+                        <div class="review-card reveal-3d">
+                            <div class="rev-stars">★★★★★</div>
+                            <p class="rev-text">«За 490 рублей я получила больше, чем от курса за 15 тысяч. Alberta говорит так, как будто знает тебя лично. Голосом, без лишнего.»</p>
+                            <div class="rev-author"><div class="rev-ava">АР</div><div><strong>Анна Р.</strong><span>Санкт-Петербург</span></div></div>
+                        </div>
+                        <div class="review-card reveal-3d">
+                            <div class="rev-stars">★★★★★</div>
+                            <p class="rev-text">«День 4 про "один отказ" — я отписалась от звонка, который делала 2 года из вины. В теле — как будто выдохнула впервые за долгое время.»</p>
+                            <div class="rev-author"><div class="rev-ava">ЕВ</div><div><strong>Елена В.</strong><span>Краснодар</span></div></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 5: CTA + FAQ -->
+            <section class="page" data-index="5" id="page-cta">
+                <div class="page-inner">
+                <div class="cta-inner">
+                    <div class="cta-left">
+                        <div class="reveal-3d"><div class="badge">✦ Ограниченный доступ</div></div>
+                        <h2 class="cta-title reveal-3d">Точка сборки</h2>
+                        <p class="cta-sub reveal-3d">5 дней, которые возвращают тебя к себе</p>
+                        <div class="cta-features reveal-3d">
+                            <div class="cta-feat">✦ 5 аудио от Alberta (10–15 мин каждое)</div>
+                            <div class="cta-feat">✦ Диагностика «Где твоя точка сборки»</div>
+                            <div class="cta-feat">✦ Закрытый Telegram-канал</div>
+                            <div class="cta-feat">✦ Домашние задания на каждый день</div>
+                            <div class="cta-feat">✦ Доступ навсегда</div>
+                        </div>
+                        <div class="cta-price-row reveal-3d">
+                            <span class="cta-price-old">2 000 ₽</span>
+                            <span class="cta-price-new">490 ₽</span>
+                        </div>
+                        <a href="https://t.me/albertashirani" target="_blank" class="btn-main btn-large reveal-3d" id="cta-buy-btn">Оплатить и войти →</a>
+                        <p class="cta-note reveal-3d">Нажимая кнопку, ты переходишь в Telegram к Alberta — там оплата и ссылка на канал.</p>
+                        <p class="cta-guarantee reveal-3d">🤍 Если после первого аудио поймёшь, что это не твоё — напиши мне. Верну деньги без вопросов.</p>
+                    </div>
+                    <div class="cta-right">
+                        <div class="reveal-3d"><div class="badge">✦ Вопросы</div></div>
+                        <h3 class="faq-title reveal-3d">Часто<br><em>спрашивают</em></h3>
+                        <div class="faq-list" id="faq-list">
+                            <div class="faq-item reveal-3d">
+                                <button class="faq-q" aria-expanded="false">Когда начинается? Нужно ли быть онлайн?<span class="faq-arr">↓</span></button>
+                                <div class="faq-a"><p>Старт — сразу после оплаты. Никакого расписания нет. Слушаешь в удобное время, в своём темпе. Доступ остаётся навсегда.</p></div>
+                            </div>
+                            <div class="faq-item reveal-3d">
+                                <button class="faq-q" aria-expanded="false">Это психология или эзотерика?<span class="faq-arr">↓</span></button>
+                                <div class="faq-a"><p>Психология. Alberta — практикующий психолог и коуч. Никаких кристаллов и «вселенных планов». Только честный разговор о том, как устроено твоё мышление.</p></div>
+                            </div>
+                            <div class="faq-item reveal-3d">
+                                <button class="faq-q" aria-expanded="false">У меня уже был похожий курс. Чем отличается?<span class="faq-arr">↓</span></button>
+                                <div class="faq-a"><p>Это не курс. 5 коротких разговоров — голосом, без воды. Одно аудио — одна идея — одно упражнение. Всё.</p></div>
+                            </div>
+                            <div class="faq-item reveal-3d">
+                                <button class="faq-q" aria-expanded="false">Что будет после 5 дней?<span class="faq-arr">↓</span></button>
+                                <div class="faq-a"><p>Останутся инструменты удержания точки сборки и доступ к каналу навсегда. Дальнейшая работа — по желанию.</p></div>
+                            </div>
+                            <div class="faq-item reveal-3d">
+                                <button class="faq-q" aria-expanded="false">Можно ли оплатить картой?<span class="faq-arr">↓</span></button>
+                                <div class="faq-a"><p>Да. Alberta пришлёт ссылку на оплату в Telegram — карта, СБП и другие способы.</p></div>
+                            </div>
+                        </div>
+                        <blockquote class="final-quote reveal-3d">
+                            «Если ты чувствуешь, что компас сбит,<br>
+                            а энергия утекает между сферами —<br>
+                            <em>это для тебя.</em>
+                        </blockquote>
+                    </div>
+                </div><!-- /cta-inner -->
+                </div><!-- /page-inner -->
+            </section>
+
+        </div><!-- /stage -->
+    </div><!-- /ui-layer -->
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span class="footer-logo">AS</span>
+            <p>© 2025 Alberta Shirani · Психолог · Коуч</p>
+            <a href="https://t.me/albertashirani" target="_blank" class="footer-tg">Telegram →</a>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
